@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finance-rag"
+version = "0.1.0"
+description = "Interact with your finances using an interactive chat."
+requires-python = ">=3.13"
+dependencies = [
+    "sentence-transformers",
+    "rapidfuzz",
+    "scipy",
+    "easyocr",
+    "sqlalchemy>=2.0",
+    "chromadb",
+    "pydantic-ai[openai]",
+    "fastapi",
+    "uvicorn[standard]",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+.installed.cfg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+coverage.xml
+
+# Type checkers & linters
+.mypy_cache/
+.ruff_cache/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Personal financial data — must never be committed
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+chroma/
+receipts/
+*.csv
+
+# Logs
+*.log
+logs/
+
+# Environment variable files
+.env
+.env.*
+!.env.example

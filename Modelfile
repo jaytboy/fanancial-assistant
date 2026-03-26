@@ -1,0 +1,40 @@
+# Ollama Modelfile — optimised for CPU inference with finance-rag
+#
+# Usage:
+#   ollama pull qwen2.5:7b-instruct-q4_K_M
+#   ollama create finance-assistant -f Modelfile
+#   set OLLAMA_MODEL=finance-assistant
+#
+# Then start the app normally and select Chat from the menu.
+#
+# If you get a "llama runner process has terminated" error, reduce num_ctx
+# to 1024 and num_batch to 128, then recreate: ollama create finance-assistant -f Modelfile
+
+FROM qwen2.5:7b-instruct-q4_K_M
+
+# ── Context & generation ──────────────────────────────────────────────────
+# 2048 is enough for a typical multi-turn finance conversation.
+# Increase to 4096 if you ask very long questions or want more history.
+PARAMETER num_ctx 2048
+
+# ── CPU threading ─────────────────────────────────────────────────────────
+# Set to your PHYSICAL core count (not hyperthreaded count).
+# Example: 6-core CPU → 6, 4-core → 4, 8-core → 8.
+# Check with: wmic cpu get NumberOfCores
+PARAMETER num_thread 6
+
+# ── Batch size ────────────────────────────────────────────────────────────
+# 256 reduces peak RAM during prompt processing vs the default 512.
+PARAMETER num_batch 256
+
+# ── Generation quality ────────────────────────────────────────────────────
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.1
+
+# ── System prompt ─────────────────────────────────────────────────────────
+SYSTEM """You are a precise personal finance assistant.
+You use tools to read and act on the user's financial data.
+For any action that modifies data, call the appropriate tool — it will
+ask the user for confirmation before making any changes.
+Be concise and factual. Format dollar amounts with two decimal places."""
