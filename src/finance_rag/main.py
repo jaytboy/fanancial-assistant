@@ -2,7 +2,6 @@
 from finance_rag import setup_db, cli
 from finance_rag.database import init_db
 from finance_rag.import_transactions import import_transactions
-from finance_rag.process_receipts import start_background_processing
 
 def main() -> None:
     # Entry point for the Finance RAG application
@@ -26,9 +25,6 @@ def main() -> None:
     else:
         import_transactions()
 
-
-    # Start receipt OCR in the background before entering the menu
-    start_background_processing(setup_db.DB_PATH)
 
     cli.menu_main()
 

@@ -30,21 +30,24 @@ def menu_main() -> None:
     print("\n=== Main Menu ===")
     print("0. Transactions")
     print("1. Budget")
-    print("2. Chat (terminal)")
-    print("3. Web Chat (browser)")
-    print("4. Exit")
+    print("2. Process Receipts")
+    print("3. Chat (terminal)")
+    print("4. Web Chat (browser)")
+    print("5. Exit")
 
-    choice = prompt("\nChoose an option (0-4): ")
+    choice = prompt("\nChoose an option (0-5): ")
 
     if choice == "0":
         menu_transactions()
     elif choice == "1":
         menu_budget()
     elif choice == "2":
-        menu_chat()
+        menu_process_receipts()
     elif choice == "3":
-        menu_web_chat()
+        menu_chat()
     elif choice == "4":
+        menu_web_chat()
+    elif choice == "5":
         print("Goodbye!")
         exit(0)
     elif choice.lower() == "exit":
@@ -114,6 +117,13 @@ def menu_budget() -> None:
     else:
         print("Invalid option. Please try again.")
         menu_budget()
+
+def menu_process_receipts() -> None:
+    """ Process receipt images from the receipts/unprocessed/ folder. """
+    from finance_rag.process_receipts import _process_new_receipts
+    from finance_rag.setup_db import DB_PATH
+    _process_new_receipts(DB_PATH)
+    menu_main()
 
 def menu_chat() -> None:
     """ Display the terminal chat interface. """
